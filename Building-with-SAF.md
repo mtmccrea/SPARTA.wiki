@@ -23,7 +23,12 @@ sudo ./install-safmkl.sh threaded lp64
   ```
 - Built SPARTA with
   ```
-  cmake -S . -B build -DSAF_ENABLE_SOFA_READER_MODULE=1 -DSAF_USE_INTEL_IPP=1 -DSAF_ENABLE_SIMD=1
+  cmake -S . -B build -DSAF_ENABLE_SOFA_READER_MODULE=1 -DSAF_USE_INTEL_IPP=0 -DSAF_ENABLE_SIMD=1
   ```
+  - Note: couldn't use `-DSAF_USE_INTEL_IPP=1` because the .dylib wasn't created by the above `install-safmkl.sh` script
+    ```
+    *** No rule to make target `/usr/local/lib/libsaf_ipp_custom.dylib', needed by `audio_plugins/_SPARTA_ambiDRC_/sparta_ambiDRC_artefacts/Release/VST/sparta_ambiDRC.vst/Contents/MacOS/sparta_ambiDRC'.
+    ```
+
 
 
