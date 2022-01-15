@@ -11,7 +11,7 @@
   ```
     - See [here](https://stackoverflow.com/questions/7912022/do-you-ignore-a-git-submodule-in-your-gitignore-or-commit-it-to-your-repo) and [here](https://git-scm.com/docs/gitmodules)
     - this can be undone by changing the `all` flag to `none`
-- First built SAF with 
+- First installed MKL for SAF with 
 ```
 cd scripts
 sudo ./install-safmkl.sh threaded lp64
@@ -20,6 +20,10 @@ sudo ./install-safmkl.sh threaded lp64
   - Note when SPARTA builds each plugin, the repeated warning:
   ```
   ld: warning: dylib (/usr/local/lib/libsaf_mkl_custom_lp64.dylib) was built for newer macOS version (11.0) than being linked (10.10)
+  ```
+- Built SPARTA with
+  ```
+  cmake -S . -B build -DSAF_ENABLE_SOFA_READER_MODULE=1 -DSAF_USE_INTEL_IPP=1 -DSAF_ENABLE_SIMD=1
   ```
 
 
