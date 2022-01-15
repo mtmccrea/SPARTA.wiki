@@ -21,9 +21,9 @@ sudo ./install-safmkl.sh threaded lp64
   ```
   ld: warning: dylib (/usr/local/lib/libsaf_mkl_custom_lp64.dylib) was built for newer macOS version (11.0) than being linked (10.10)
   ```
-- Built SPARTA with
+- Built SPARTA (also generating an XCode project) with
   ```
-  cmake -S . -B build -DSAF_ENABLE_SOFA_READER_MODULE=1 -DSAF_USE_INTEL_IPP=0 -DSAF_ENABLE_SIMD=1
+  cmake -S . -B build -G Xcode -DSAF_ENABLE_SOFA_READER_MODULE=1 -DSAF_USE_INTEL_IPP=0 -DSAF_ENABLE_SIMD=1
   ```
   - Note: couldn't use `-DSAF_USE_INTEL_IPP=1` because the .dylib wasn't created by the above `install-safmkl.sh` script
     ```
